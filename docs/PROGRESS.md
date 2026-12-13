@@ -198,7 +198,7 @@ reprompts, and everything listed in Round 6. Deepgram credit remaining is unknow
 
 ## Requirements audit (2026-11-24)
 
-Source: the assignment as summarised in `CLAUDE.md` sections 4-9 and 14 (`Task_requirements.docx` is the original).
+Source: the project brief as summarised in `CLAUDE.md` sections 4-9 and 14 (`Task_requirements.docx` is the original).
 Legend: **V** = implemented and verified by automated tests (offline, fake STT / LLM / TTS, so *no audio was involved*);
 **V-live** = also seen working in a real voice call by the developer; **N** = implemented, **not verified** in a live voice call
 since the latest changes; **M** = missing; **B** = known broken. Nothing is marked "voice verified" without a human voice test.
@@ -206,7 +206,7 @@ since the latest changes; **M** = missing; **B** = known broken. Nothing is mark
 | # | Requirement | Status | Evidence / note |
 |---|---|---|---|
 | 1 | Natural real-time voice | V-live (Phase 1), N for later changes | Phase 1 browser test passed. Scripted flows, router and TTS grouping were never live-tested |
-| 2 | Announce the call may be recorded for quality purposes | V (text) / N (audio) | Greeting now says "may be recorded and transcribed for quality purposes", uninterruptible (`test_resilience`, `test_phase1`). It previously said "not being recorded", which did not satisfy the assignment |
+| 2 | Announce the call may be recorded for quality purposes | V (text) / N (audio) | Greeting now says "may be recorded and transcribed for quality purposes", uninterruptible (`test_resilience`, `test_phase1`). It previously said "not being recorded", which did not meet the brief |
 | 3 | Check clinic hours (Eastern, DST) | V | `test_phase2` (DST, 5:00 PM edge, weekends); configurable clock `CLINIC_NOW_OVERRIDE` |
 | 4 | Verify existing patients: name + DOB + last 4 on the same record, in backend code | V | `test_verification_flow`, `test_phase2`: wrong field combos, mixed records, generic failure, no field disclosed |
 | 5 | Max 3 failed attempts, then staff offer | V | lock persists for the call; unclear answers are counted separately |
@@ -244,7 +244,7 @@ since the latest changes; **M** = missing; **B** = known broken. Nothing is mark
 
 **Fixed / added (all in code, all tested offline):**
 
-1. **Greeting** now announces "may be recorded and transcribed for quality purposes" (assignment requirement; the earlier "not being
+1. **Greeting** now announces "may be recorded and transcribed for quality purposes" (a requirement of the brief; the earlier "not being
    recorded" wording did not meet it) and is **uninterruptible**; transcripts are enabled for the caller's words only after it was
    delivered (not interrupted and no TTS chunk degraded). `TRANSCRIPTS=off` falls back to the truthful "not being recorded".
 2. **Transcripts** (`clinic/transcript.py`, `python -m clinic.transcript list|show`): one `.txt` per call in `transcripts/`, call id,

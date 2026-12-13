@@ -34,7 +34,7 @@ mic -> LiveKit -> Groq STT -> [code: scrub SSN digits, emergency check, verifica
 ## Setup (Windows PowerShell)
 
 ```powershell
-cd "D:\EZ MD task\Voice AI Agent"
+cd sunrise-clinic-voice-agent
 uv venv .venv --python 3.11              # or: py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 uv pip install -r requirements.txt       # or: pip install -r requirements.txt
