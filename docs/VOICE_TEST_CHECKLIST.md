@@ -10,7 +10,7 @@ office hours. Simulate the time with `CLINIC_NOW_OVERRIDE` (Eastern wall-clock t
 agent in that same window.
 
 ```powershell
-cd "D:\EZ MD task\Voice AI Agent"
+cd sunrise-clinic-voice-agent
 .\.venv\Scripts\Activate.ps1
 python -m clinic.db --reset                     # fresh synthetic data (7 slots, no requests)
 

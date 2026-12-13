@@ -8,7 +8,7 @@ Real-time voice agent for a **fictional** clinic. All patient data is **syntheti
 `data/seed.json`). This is a prototype: it is **not certified HIPAA compliant** and no vendor BAA
 has been verified (see [HIPAA principles and limits](#hipaa-principles-and-limits)).
 
-**Status: all assignment workflows are built and covered by automated tests (offline, fake STT/LLM/TTS).** The developer's live
+**Status: all planned workflows are built and covered by automated tests (offline, fake STT/LLM/TTS).** The developer's live
 voice calls on 2026-11-25 completed new-patient and existing-patient booking, balance and lab lookups; every problem found in those calls
 was fixed and covered by a regression test, but **the fixes of the last two rounds have not been re-confirmed by a live call**. The
 manual script is [VOICE_TEST_CHECKLIST.md](VOICE_TEST_CHECKLIST.md).
@@ -31,7 +31,7 @@ Model IDs were checked against Groq's live model list on 2026-11-24. Override wi
 
 ### Why this stack
 
-The assignment allows free tiers and any framework, and asks for real-time voice, backend-enforced verification and honest handling of
+The project brief allowed free tiers and any framework, and asked for real-time voice, backend-enforced verification and honest handling of
 limits. The choices follow from that:
 
 * **LiveKit Agents + LiveKit Cloud.** A browser call with a microphone needs no phone number, and the framework supplies the real-time
@@ -51,7 +51,7 @@ limits. The choices follow from that:
 ## Setup (Windows PowerShell)
 
 ```powershell
-cd "D:\EZ MD task\Voice AI Agent"
+cd sunrise-clinic-voice-agent
 uv venv .venv --python 3.11              # or: py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1             # every new terminal. Run `deactivate` first if another venv is active
 uv pip install -r requirements.txt       # or: pip install -r requirements.txt
